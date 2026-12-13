@@ -1,0 +1,10 @@
+pk  (pk_seed|sl_root|sf_root): 30303030303030303030303030303030 d8c77d146f212fec643490dcf04ff034 1992e18ae0c05f8994fc86db020d51fd
+pk0 (sl_root replaced with zeros(16)): 00000000000000000000000000000000
+1. stateful sig from real key verifies under pk : True
+2. the same sig under pk0 (different sl_root)   : False
+3. stateful sig from zero-sl_root key under pk0 : True
+4. that same sig under the honest pk            : False
+4. fallback signature length: 660 -> 5777
+5. fallback from zero-sl_root key verifies      : False
+6. control: fallback from honest key verifies   : True
+7. same honest fallback under pk0               : False

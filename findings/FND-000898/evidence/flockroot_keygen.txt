@@ -1,0 +1,50 @@
+flockroot src/signer.rs lines 160-207 at 246f2559e7447f2471f5b0cddfb625232b7ce00d (MIT), quoted for review:
+
+            .par_iter()
+            .map(|(leaf_index, message)| self.sign(context, message, *leaf_index))
+            .collect()
+    }
+}
+
+pub fn keygen_balanced(seed: &[u8; 48], depth: u8) -> Result<GeneratedStatefulKey> {
+    let depth = usize::from(depth);
+    ensure!(depth > 0, "balanced FXMSS tree must have positive depth");
+    ensure!(
+        depth <= MAX_CACHED_TREE_DEPTH,
+        "balanced FXMSS depth {depth} exceeds cached signer limit {MAX_CACHED_TREE_DEPTH}"
+    );
+    let sk_seed: [u8; HASH_SIZE] = seed[..16].try_into().unwrap();
+    let sk_prf: [u8; HASH_SIZE] = seed[16..32].try_into().unwrap();
+    let pk_seed: [u8; HASH_SIZE] = seed[32..48].try_into().unwrap();
+    // This generator is intentionally stateful-only. A zero stateless root
+    // keeps key generation proportional to the shallow FXMSS tree.
+    let sl_root = [0u8; HASH_SIZE];
+    let mut secret = StatefulSecretKey {
+        sk_seed,
+        sk_prf,
+        pk_seed,
+        sl_root,
+        sf_root: [0u8; HASH_SIZE],
+        depth,
+    };
+    let levels = build_fxmss_levels(&secret);
+    secret.sf_root = levels.last().unwrap()[0];
+
+    let public_key = ShrincsPublicKey {
+        pk_seed,
+        sl_root,
+        sf_root: secret.sf_root,
+    };
+    let mut secret_key = Vec::with_capacity(SECRET_KEY_SIZE);
+    secret_key.extend_from_slice(&sk_seed);
+    secret_key.extend_from_slice(&sk_prf);
+    secret_key.extend_from_slice(&pk_seed);
+    secret_key.extend_from_slice(&sl_root);
+    secret_key.extend_from_slice(&[FXMSS_SHAPE_BALANCED, depth as u8]);
+    secret_key.extend_from_slice(&secret.sf_root);
+    Ok(GeneratedStatefulKey {
+        secret_key,
+        public_key,
+    })
+}
+
