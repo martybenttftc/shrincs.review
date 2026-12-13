@@ -1,0 +1,14 @@
+node: /Satoshi:32.1.0/ P2MR activated at height 1, fresh regtest
+each spend: P2MR leaf 0xc2, script = N * (OP_1 <33-byte key 0x05...> OP_CHECKSIGVERIFY) + OP_TRUE
+N= 1 checks -> ACCEPTED
+N= 2 checks -> ACCEPTED
+N= 3 checks -> ACCEPTED
+N= 4 checks -> ACCEPTED
+N= 5 checks -> ACCEPTED
+N= 6 checks -> ACCEPTED
+control: leaf OP_TRUE -> ACCEPTED
+control: leaf OP_RETURN -> REJECTED: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (OP_RETURN was encountered), input 0 of dc988bb281df14e11a8cb8ff061340578b23
+N=  7 checks, script  253 B -> REJECTED: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Too much signature validation relative to witness weigh
+N=  8 checks, script  289 B -> REJECTED: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Too much signature validation relative to witness weigh
+N= 12 checks, script  433 B -> REJECTED: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Too much signature validation relative to witness weigh
+N= 20 checks, script  721 B -> REJECTED: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Too much signature validation relative to witness weigh

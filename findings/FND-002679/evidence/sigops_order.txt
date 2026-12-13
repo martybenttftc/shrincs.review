@@ -1,0 +1,10 @@
+EvalChecksigP2MR budget arithmetic (node d8b7845; S from CON-shrincs)
+witness units per input: 5862
+initial budget (witness + VALIDATION_WEIGHT_OFFSET): 5912
+checks before exhaustion at 50 units each: 118
+compressions per witness unit: 0.476
+compressions per vB: 1.91
+inputs in a 4,000,000-unit block: 682
+compressions for those inputs: 1904144
+full-block reference compressions: 2200000, ratio: 0.87
+MB of witness for 2.2M compressions: 1.15
